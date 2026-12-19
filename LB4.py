@@ -1,19 +1,3 @@
-"""
-Лабораторна робота №4. Дослідження діелектричної стрижневої антени (ДСА).
-Варіант 19: lambda = 3,1 см, h = 20 см.
-Розрахунок нормованих ДС одно- та двострижневої ДСА в площинах Е та Н.
-
-Модель:
-  стрижень = лінійна неперервна система довжиною l з уповільненням xi:
-      F_c(theta)  = sin(psi)/psi,  psi = (pi*l/lambda)*(xi - cos(theta))
-  множник елементарного випромінювача (розкрив стрижня, хвиля з уповільненням xi):
-      площина Е:  F1E = (1 + xi*cos(theta)) / (1 + xi)
-      площина Н:  F1H = (xi + cos(theta))   / (1 + xi)
-  двострижнева ДСА (стрижні в площині Н, синфазно, відстань h):
-      F_2 = |cos(pi*h/lambda * sin(theta))|
-  оптимальне уповільнення (умова Хансена-Вудьярда):
-      xi_opt = 1 + lambda/(2*l)
-"""
 import json
 import numpy as np
 import matplotlib
@@ -202,7 +186,7 @@ def main():
     with open("results.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
 
-    # ---- Рис.: одностержнева, лінійний ----
+
     fig, ax = plt.subplots(figsize=(10, 5))
     plot_linear(ax, ["E1", "H1"], [r"$F_E(\theta)$, площина Е", r"$F_H(\theta)$, площина Н"],
                 ["tab:green", "tab:orange"], res)
